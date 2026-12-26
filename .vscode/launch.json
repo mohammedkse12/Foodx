@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "FoodX: Flask (run.py)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/run.py",
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "preLaunchTask": "FoodX: Install all requirements",
+            "justMyCode": true,
+            "env": {
+                "DEBUG": "0",
+                "PORT": "5000"
+            }
+        }
+    ]
+}

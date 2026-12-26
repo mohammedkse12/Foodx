@@ -10,6 +10,7 @@ import WalletPage from './pages/WalletPage.jsx'
 import TopupTransferPage from './pages/TopupTransferPage.jsx'
 import TopupStatusPage from './pages/TopupStatusPage.jsx'
 import FactoryWalletPage from './pages/FactoryWalletPage.jsx'
+import AdminWithdrawalsPage from './pages/AdminWithdrawalsPage.jsx'
 import ComingSoonPage from './pages/ComingSoonPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import MerchantSignupPage from './pages/MerchantSignupPage.jsx'
@@ -19,6 +20,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 
 const merchantOnly = (element) => <RequireRole roles={['merchant']}>{element}</RequireRole>
 const factoryOnly = (element) => <RequireRole roles={['Manufacturer']}>{element}</RequireRole>
+const adminOnly = (element) => <RequireRole roles={['Admin']}>{element}</RequireRole>
 
 // ترويسة واحدة لكل الأدوار (AppLayout)، والحماية على مستوى كل صفحة
 export default function App() {
@@ -48,6 +50,10 @@ export default function App() {
         <Route path="factory/products" element={factoryOnly(<FactoryProductsPage />)} />
         <Route path="factory/wallet" element={factoryOnly(<FactoryWalletPage />)} />
         <Route path="factory/account" element={factoryOnly(<AccountPage />)} />
+
+        {/* الإدارة */}
+        <Route path="admin/withdrawals" element={adminOnly(<AdminWithdrawalsPage />)} />
+        <Route path="admin/account" element={adminOnly(<AccountPage />)} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

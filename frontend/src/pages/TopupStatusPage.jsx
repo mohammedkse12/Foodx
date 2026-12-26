@@ -25,8 +25,10 @@ const views = {
 // حالة طلب شحن واحد (قيد المراجعة / مقبول / مرفوض)
 export default function TopupStatusPage() {
   const { id } = useParams()
-  const { data, error, loading, reload } = useLoad(useCallback(() => api.getTopups(), []))
-  const topup = data?.find((t) => String(t.id) === String(id))
+  const load = useLoad(useCallback(() => Promise.all([api.getTopups(), api.getBankInfo()]), []))
+  const [topups, bank] = load.data ?? [[], null]
+  const topup = topups.find((t) => String(t.id) === String(id))
+  const { error, loading, reload } = load
   const view = views[topup?.status]
 
   if (!topup && !loading) {
@@ -57,7 +59,7 @@ export default function TopupStatusPage() {
           </div>
         )}
         <div className="flex justify-between gap-3 border-t border-line pt-2.5"><dt className="text-gray-500">مبلغ الشحن</dt><dd className="font-extrabold text-secondary">{formatMoney(topup.amount)}</dd></div>
-        <div className="flex justify-between gap-3 border-t border-line pt-2.5"><dt className="text-gray-500">طريقة الدفع</dt><dd className="font-bold">بنكك (Bankak)</dd></div>
+        <div className="flex justify-between gap-3 border-t border-line pt-2.5"><dt className="text-gray-500">طريقة الدفع</dt><dd className="font-bold">{bank?.bank || '—'}</dd></div>
         <div className="flex justify-between gap-3 border-t border-line pt-2.5"><dt className="text-gray-500">تاريخ الطلب</dt><dd>{formatDate(topup.created_at)}</dd></div>
         {topup.status === 'rejected' && topup.reason && (
           <div className="flex justify-between gap-3 border-t border-line pt-2.5"><dt className="text-gray-500">سبب الرفض</dt><dd className="text-rose-700 font-bold">{topup.reason}</dd></div>

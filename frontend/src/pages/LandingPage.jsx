@@ -4,8 +4,8 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useCatalog } from '../lib/useCatalog.js'
 import { formatMoney } from '../lib/format.js'
 import ConnectIllustration from '../components/ConnectIllustration.jsx'
+import BrandLogo from '../components/BrandLogo.jsx'
 import { BoxIcon, CartIcon, WalletIcon } from '../components/icons.jsx'
-import logo from '../assets/foodx-logo.jpg'
 
 // ألوان بطاقات التصنيفات (تتكرر بالترتيب)
 const tints = ['bg-secondary/10', 'bg-primary/25', 'bg-sand', 'bg-secondary/15', 'bg-primary/15']
@@ -63,8 +63,8 @@ export default function LandingPage() {
         <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-primary/25 blur-3xl" aria-hidden="true" />
         <div className="relative grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <div className="w-24 h-24 rounded-2xl overflow-hidden mb-4 ring-2 ring-white/20">
-              <img src={logo} alt="شعار FoodX" className="w-full h-full scale-[1.8] translate-y-[2%]" />
+            <div className="w-24 h-24 rounded-2xl overflow-hidden mb-4 ring-2 ring-white/20 bg-white">
+              <BrandLogo className="w-full h-full scale-[1.8] translate-y-[2%]" />
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
               سوق الجملة <span className="text-primary">للمواد الغذائية</span>
@@ -205,8 +205,8 @@ export default function LandingPage() {
       {/* التذييل */}
       <footer className="rounded-3xl bg-ink text-white p-6 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0">
-            <img src={logo} alt="" className="w-full h-full scale-[1.8] translate-y-[2%]" />
+          <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-white">
+            <BrandLogo alt="" className="w-full h-full scale-[1.8] translate-y-[2%]" />
           </div>
           <div>
             <p className="font-extrabold tracking-widest">FOODX</p>

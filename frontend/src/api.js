@@ -1,9 +1,5 @@
-// كل التواصل مع الخادم يمر من هنا، والصفحات لا تعرف من أين تأتي البيانات
-import { mockApi, mockDev } from './mock.js'
-
-// الواجهة تعمل الآن مع خادم Flask وقاعدة البيانات مباشرة
-const USE_MOCK = false
-
+// كل التواصل مع الخادم يمر من هنا، والصفحات لا تعرف من أين تأتي البيانات.
+// جميع البيانات والصور تأتي من خادم Flask وقاعدة البيانات مباشرة.
 // قراءة رمز CSRF الذي يضعه الخادم في الكوكيز بعد تسجيل الدخول
 function csrfToken() {
   const match = document.cookie.match(/(?:^|; )csrf_access_token=([^;]+)/)
@@ -58,7 +54,7 @@ const serverApi = {
   // المستخدم الحالي، أو null للزائر
   me: async () => {
     try {
-      return (await request('/api/me', { redirectOn401: false })).user
+      return (await request('/api/auth/me', { redirectOn401: false })).user
     } catch (err) {
       if (err.status === 401) return null
       throw err
@@ -95,8 +91,11 @@ const serverApi = {
   deleteProduct: (id) => request(`/api/products/${id}`, { method: 'DELETE' }),
   setAvailability: (id, isAvailable) =>
     request(`/api/products/${id}/availability`, { method: 'PATCH', body: { is_available: isAvailable } }),
+
+  // الإدارة
+  getAdminWithdrawals: () => request('/api/admin/withdrawals'),
+  reviewWithdrawal: (id, payload) =>
+    request(`/api/admin/withdrawals/${id}/review`, { method: 'POST', body: payload }),
 }
 
-export const api = USE_MOCK ? mockApi : serverApi
-// أدوات التجربة (تغيير الدور...) متاحة في الوضع التجريبي فقط
-export const dev = USE_MOCK ? mockDev : null
+export const api = serverApi

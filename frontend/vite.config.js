@@ -7,7 +7,7 @@ export default defineConfig(({ command }) => ({
   // بعد البناء يقدّم Flask الملفات من هذا المسار
   base: command === 'build' ? '/static/react/' : '/',
   build: {
-    outDir: '../app/static/react',
+    outDir: '../backend/app/static/react',
     emptyOutDir: true,
     rollupOptions: {
       // أسماء ثابتة حتى يشير إليها قالب Flask
@@ -23,9 +23,6 @@ export default defineConfig(({ command }) => ({
     // صفحات Flask وواجهته البرمجية عند تشغيله على المنفذ 5000
     proxy: {
       '/api': 'http://localhost:5000',
-      '/login': 'http://localhost:5000',
-      '/logout': 'http://localhost:5000',
-      '/merchant': 'http://localhost:5000',
     },
   },
 }))

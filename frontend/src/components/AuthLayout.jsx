@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import logo from '../assets/foodx-logo.jpg'
+import BrandLogo from './BrandLogo.jsx'
 
 export const inputClass =
   'w-full border border-line bg-paper rounded-2xl px-4 py-3 text-sm outline-none focus:border-secondary'
@@ -10,7 +10,7 @@ export default function AuthLayout({ title, subtitle, children, footer, wide = f
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8">
       <Link to="/" className="flex flex-col items-center gap-2 mb-5" aria-label="العودة للرئيسية">
         <div className="w-20 h-20 rounded-2xl overflow-hidden ring-2 ring-primary/40 bg-white">
-          <img src={logo} alt="شعار FoodX" className="w-full h-full scale-[1.8] translate-y-[2%]" />
+          <BrandLogo className="w-full h-full scale-[1.8] translate-y-[2%]" />
         </div>
         <span className="font-serif font-extrabold tracking-[0.25em] text-logo text-lg">• FOODX •</span>
       </Link>

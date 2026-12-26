@@ -8,7 +8,7 @@ import PageHeading from '../components/PageHeading.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 
 const quickAmounts = [10000, 50000, 100000]
-const typeLabels = { topup: 'شحن رصيد', order: 'دفع طلب', refund: 'استرداد', debt_payment: 'سداد دين' }
+const typeLabels = { topup: 'شحن رصيد', order: 'دفع طلب', refund: 'استرداد', debt_payment: 'سداد دين', withdrawal: 'سحب أرباح' }
 
 const fetchAll = () => Promise.all([api.getWallet(), api.getTopups(), api.getTransactions(), api.getDebts()])
 

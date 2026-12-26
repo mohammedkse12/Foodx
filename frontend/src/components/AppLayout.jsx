@@ -2,7 +2,6 @@ import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { BoxIcon, CartIcon, ClipboardIcon, HomeIcon, UserIcon, WalletIcon } from './icons.jsx'
-import DevPanel from './DevPanel.jsx'
 
 // أقسام الترويسة لكل دور (نفس الشكل للجميع، تتغير الروابط فقط)
 const merchantTabs = [
@@ -21,6 +20,11 @@ const factoryTabs = [
   { to: '/factory/wallet', label: 'المحفظة', Icon: WalletIcon },
   { to: '/factory/account', label: 'حسابي', Icon: UserIcon },
 ]
+const adminTabs = [
+  { to: '/', label: 'الرئيسية', Icon: HomeIcon, end: true, desktopOnly: true },
+  { to: '/admin/withdrawals', label: 'طلبات السحب', Icon: WalletIcon },
+  { to: '/admin/account', label: 'حسابي', Icon: UserIcon },
+]
 const guestTabs = [
   { to: '/', label: 'الرئيسية', Icon: HomeIcon, end: true },
   { to: '/browse', label: 'المنتجات', Icon: BoxIcon },
@@ -29,6 +33,7 @@ const guestTabs = [
 function tabsFor(user) {
   if (user?.role === 'merchant') return merchantTabs
   if (user?.role === 'Manufacturer') return factoryTabs
+  if (user?.role === 'Admin') return adminTabs
   return guestTabs
 }
 
@@ -49,7 +54,12 @@ export default function AppLayout() {
   const mobileTabs = tabs.filter((t) => !t.desktopOnly)
   const showBottomBar = Boolean(user) && mobileTabs.length > 1
   const cartCount = user?.role === 'merchant' ? count : 0
-  const accountPath = user?.role === 'Manufacturer' ? '/factory/account' : '/account'
+  const accountPath =
+    user?.role === 'Manufacturer'
+      ? '/factory/account'
+      : user?.role === 'Admin'
+        ? '/admin/account'
+        : '/account'
 
   return (
     <div className="min-h-screen">
@@ -138,7 +148,6 @@ export default function AppLayout() {
         </nav>
       )}
 
-      <DevPanel />
     </div>
   )
 }
